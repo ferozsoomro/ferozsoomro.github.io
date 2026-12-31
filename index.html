@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feroz Soomro, Ph.D.</title>
+<meta name="claude:search" content="Academic portfolio website of an applied mathematician. Visitors read about teaching, research, student mentoring, publications and experience, and can filter the publication list. The first screen is bright yellow with a hexagon showing a live heat map they can adjust. Also called an academic homepage, faculty website or online CV.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161c);--ink:light-dark(#1b1a22,#f1eee4);--soft:light-dark(#55535f,#b9b6ac);--rule:light-dark(#d9d7d0,#3a3d47);--sun:light-dark(#ffd02e,#0a1e36);--blue:light-dark(#17406d,#0e2c4c);--red:light-dark(#b81d18,#ff8a66);--link:light-dark(#17406d,#8fc3ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,44px)}h3{font-size:21px;line-height:1.2}
+p{margin:0;max-width:66ch}a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--sun);padding-top:20px;padding-bottom:clamp(32px,4vw,56px)}
+nav{display:flex;gap:6px 24px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,40px)}
+nav a{color:var(--ink);font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(36px,5.2vw,52px)}.top p{margin-top:18px;font-size:19px}.top .role{font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:18px}.links a{color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}
+figure{margin:0}canvas{display:block;width:100%;aspect-ratio:720/624}
+.ctl{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:8px}
+.ctl label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
+input[type=range]{accent-color:var(--red);width:130px;height:44px}
+select,input[type=search]{font:16px "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:0 12px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:4px}
+figcaption{font-size:15px;margin-top:4px}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band"><div class="in">
+<nav aria-label="Sections"><a href="#teaching">Teaching</a><a href="#research">Research</a><a href="#mentoring">Mentoring</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<div class="top"><div>
+<h1>Feroz Soomro, Ph.D.</h1>
+<p class="role">Instructor, Department of Mathematics, Virginia Tech</p>
+<p>I teach elementary and foundational university mathematics courses. My research focuses on optimizing thermal and fluid systems, using numerical and machine learning methods to solve the mathematical models that govern them.</p>
+<div class="links"><a href="https://scholar.google.com/citations?user=McMHnSsAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/ferozsoomro85/">LinkedIn</a></div>
+</div>
+<figure><canvas id="heat" width="720" height="624" role="img" aria-label="Temperature inside a hexagon heated from the middle of its floor, with a circular obstacle in the center"></canvas>
+<div class="ctl"><label for="size">Obstacle size <input id="size" type="range" min="8" max="40" value="24"></label>
+<label for="kind">Obstacle is <select id="kind"><option value="hot">heated</option><option value="ins">insulated</option><option value="cold">cooled</option></select></label></div>
+<figcaption>Heat spreading through a hexagon with a heated floor and cold sides. Your browser solves the equation as you change it. This is a simplified, conduction-only version of the enclosures I study.</figcaption></figure>
+</div></div></header>
+
+<style>
+.lead{margin-top:16px;font-size:19px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,44px);margin-top:36px}
+.three>div{border-top:2px solid var(--ink);padding-top:14px}.three p{margin-top:8px}
+.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px clamp(24px,5vw,72px);margin-top:48px}
+dl{margin:14px 0 0}dt{font-weight:600;margin-top:14px}dd{margin:0;color:var(--soft)}
+.bar{margin-top:16px}.bar b{display:flex;justify-content:space-between;font-weight:600}.bar i{display:block;height:20px;margin-top:4px;background:var(--red)}.bar.d i{background:var(--soft)}
+.note{font-size:15px;color:var(--soft);margin-top:12px}
+@media(max-width:760px){.three,.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="teaching"><div class="in">
+<h2>Students learn mathematics by doing it in class</h2>
+<p class="lead">For more than ten years I have been the instructor of record for undergraduate courses at universities in Pakistan, Malaysia, and the United States.</p>
+<div class="three">
+<div><h3>Active class time</h3><p>Each class moves between review, explanation, and practice. Right after I demonstrate a method, students solve and discuss a similar problem before we move on.</p></div>
+<div><h3>Assessment that guides teaching</h3><p>Quizzes and in-class problems show me what students understand before an exam does. Written homework asks them to explain their reasoning in full sentences.</p></div>
+<div><h3>Support for every background</h3><p>I present ideas in words, symbols, and pictures, post organized notes for every lesson, and use office hours to rebuild missing prerequisites.</p></div>
+</div>
+<div class="split"><div><h3>Courses taught</h3>
+<dl><dt>Virginia Tech, 2025 to present</dt><dd>Calculus I, II, and III (Multivariable Calculus); 15 sections</dd>
+<dt>Xiamen University Malaysia, 2023–2024</dt><dd>Calculus I and II</dd>
+<dt>Quaid-e-Awam University, 2018–2023</dt><dd>Calculus I, II, and III (Multivariable Calculus), Differential Equations, Linear Algebra, Numerical Methods, Introductory Statistics</dd>
+<dt>Also prepared to teach</dt><dd>College Algebra, Precalculus and Trigonometry, Applied Statistics, Probability, Mathematical Modeling, Scientific Computing, Introduction to Data Science</dd></dl></div>
+<div><h3>Redesigning a course around feedback</h3>
+<p style="margin-top:12px">In Fall 2025, students and a peer observer asked for more practice. I added problem solving after each demonstration, larger practice sets with solutions released later, and weekly challenge homework.</p>
+<div class="bar"><b><span>My rating, Calculus I</span><span>5.83</span></b><i style="width:97.2%"></i></div>
+<div class="bar d"><b><span>Department mean</span><span>5.15</span></b><i style="width:85.8%"></i></div>
+<p class="note">Overall teaching effectiveness out of 6, Summer 2026, from 6 responses in a class of 10.</p></div></div>
+</div></section>
+
+<style>
+#research{background:var(--blue);color:#fff}#research .three>div{border-color:#ffd02e}
+.plan{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,44px)}.plan b{display:block}
+#research h3.next{margin-top:52px;font-size:26px}
+@media(max-width:760px){.plan{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="research"><div class="in">
+<h2>Solving equations that have no formula for an answer</h2>
+<p class="lead">The equations that govern thermal and fluid systems rarely have closed-form solutions. I solve them numerically, then use machine learning to explore designs and conditions faster.</p>
+<div class="three">
+<div><h3>Numerical methods</h3><p>Finite elements for convection in enclosures of complex shape, finite differences for boundary-layer flows, and collocation and wavelet methods for flow over moving surfaces.</p></div>
+<div><h3>Neural network surrogates</h3><p>Networks trained on numerical solutions, so that many parameter values can be explored without running a new simulation each time.</p></div>
+<div><h3>Physics-informed neural networks</h3><p>Networks trained on the governing equations themselves, which need no mesh.</p></div>
+</div>
+<h3 class="next">Where the work is going</h3>
+<ul class="plan">
+<li><b>When can we trust physics-informed networks?</b>Testing them against finite element and finite difference benchmarks, and sharing the problems as open Python code.</li>
+<li><b>Learning models from data.</b>Estimating unknown parameters, such as thermal conductivity, from noisy measurements, with their uncertainty.</li>
+<li><b>Machine learning for public health.</b>A newer direction: interpretable models on public survey data to study early detection of chronic disease.</li></ul>
+</div></section>
+
+<section class="band" id="mentoring"><div class="in">
+<h2>Research projects students can finish and present</h2>
+<p class="lead">Projects start from calculus and a Python notebook and work toward a poster, a talk, or a paper.</p>
+<div class="three">
+<div><h3>Virginia Tech, 2025–26</h3><p>Two undergraduates built machine learning models for nonlinear equations in heat transfer. They gave a flash talk and poster at the VT AWM Symposium on Mathematical Excellence in Virginia in March 2026.</p></div>
+<div><h3>Xiamen University Malaysia, 2023–24</h3><p>An undergraduate project on predicting heat and mass transfer in non-Newtonian flow over a moving surface.</p></div>
+<div><h3>Pakistan, 2018–2023</h3><p>Undergraduate research at Quaid-e-Awam University, and a graduate project at Sukkur IBA University on nanofluids in complex-shaped enclosures.</p></div>
+</div></div></section>
+
+<style>
+#publications{background:light-dark(#fff3c4,#1c2029)}
+.find{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}.find input{flex:1 1 240px}.find select{flex:0 1 auto;max-width:100%}
+.yr{display:grid;grid-template-columns:110px minmax(0,1fr);border-top:2px solid var(--ink);padding:16px 0}
+.yr h3{font-size:26px}.yr ol{margin:0;padding:0;list-style:none}.yr li{padding-bottom:16px;max-width:80ch}.yr li b{font-weight:600}.yr li span{display:block;font-size:16px;color:var(--soft)}.yr strong{color:var(--ink)}
+@media(max-width:600px){.yr{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style>
+<section class="band" id="publications"><div class="in">
+<h2>25 peer-reviewed journal articles</h2>
+<p class="lead">I am first author on 12 of them. My name is in bold; * marks the corresponding author.</p>
+<div class="find"><input id="q" type="search" placeholder="Search title, author, or journal" aria-label="Search publications"><select id="topic" aria-label="Topic"><option value="">All topics</option><option value="m">Machine learning</option><option value="e">Flow in enclosures</option><option value="s">Flow over surfaces</option></select></div>
+<p class="note" id="count" aria-live="polite"></p>
+<div id="list"></div>
+</div></section>
+
+<style>
+.tl{margin-top:16px}.tl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule)}.tl span{color:var(--soft)}.tl b{font-weight:600}
+#experience .split{margin-top:32px}#experience h3+p{margin-top:10px}#experience p+h3,.tl+h3{margin-top:30px}
+@media(max-width:480px){.tl div{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--sun)}footer p{margin-top:14px;font-size:19px}footer a{color:var(--ink)}
+</style>
+<section class="band" id="experience"><div class="in">
+<h2>Experience and education</h2>
+<div class="split"><div>
+<h3>Appointments</h3><div class="tl">
+<div><span>2025–present</span><p><b>Instructor</b>, Virginia Tech, Blacksburg, Virginia</p></div>
+<div><span>2023–2024</span><p><b>Assistant Professor</b>, Xiamen University Malaysia, Sepang</p></div>
+<div><span>2022–2023</span><p><b>Associate Professor</b>, Quaid-e-Awam University, Nawabshah, Pakistan</p></div>
+<div><span>2018–2022</span><p><b>Assistant Professor</b>, Quaid-e-Awam University, Nawabshah, Pakistan. Acting Head of Department, March 2019 – January 2020.</p></div>
+<div><span>2010–2012</span><p><b>Lecturer</b>, Quaid-e-Awam University, Nawabshah, Pakistan</p></div>
+<div><span>2008–2010</span><p><b>Teaching Assistant</b>, University of Sindh, Jamshoro, Pakistan</p></div></div>
+<h3>Education</h3><div class="tl">
+<div><span>2015–2018</span><p><b>Ph.D., Applied Mathematics</b>, Nanjing University, China</p></div>
+<div><span>2013–2015</span><p><b>M.S., Applied Mathematics</b>, Nanjing University, China</p></div>
+<div><span>2012–2013</span><p><b>Chinese Language Program</b>, Nanjing University, China</p></div>
+<div><span>2004–2008</span><p><b>B.S., Mathematics</b>, University of Sindh, Pakistan</p></div></div>
+</div><div>
+<h3>Service</h3><p>Graduate Teaching Assistant Certification Committee, Virginia Tech, 2026. Course Review Committee, Quaid-e-Awam University, 2019.</p>
+<p style="margin-top:10px">Reviewer for seven journals, including <i>International Journal of Heat and Mass Transfer</i>, <i>Journal of Energy Storage</i>, and <i>Numerical Heat Transfer, Part A</i>.</p>
+<h3>Talks</h3><p>4th Thermal and Fluids Engineering Conference, Las Vegas, 2019. Department seminars at Xiamen University Malaysia, 2023, and Quaid-e-Awam University, 2018.</p>
+<h3>Teaching development</h3><p>Interactive lectures (2026), online and flexible teaching (2025), compassionate STEM education (2025), and outcome-based education (2023).</p>
+<h3>Tools</h3><p>Python (NumPy, pandas, scikit-learn, PyTorch, TensorFlow), MATLAB, FreeFEM, PINNStudio, LaTeX. Canvas, Moodle, WebAssign, Crowdmark, Desmos.</p>
+<h3>Languages</h3><p>English, Mandarin, Sindhi, Urdu.</p>
+</div></div></div></section>
+
+<footer class="band" id="contact"><div class="in"><h2>Contact</h2>
+<p><a href="mailto:fesoomro@gmail.com">fesoomro@gmail.com</a></p>
+<p>445 McBryde Hall, Department of Mathematics, Virginia Tech, Blacksburg, VA 24061-1026</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const HM='International Journal of Heat and Mass Transfer',IC='International Communications in Heat and Mass Transfer',ES='Journal of Energy Storage',AM='Archive of Applied Mechanics',EP='European Physical Journal Plus',RP='Results in Physics',PF='Physics of Fluids';
+// year, topics, authors (as printed), title, journal, details
+const P=[
+['Under review','m','Noor Zeb Khan, Feroz Soomro','Statistical analysis using machine learning and polynomial regression for MHD nanofluid dynamics with bioconvection effects: Engineering applications of thermal radiation',PF,''],
+['Under review','e','Asad Ali, Feroz Soomro','Magneto-mixed convection of water hybrid nanofluid in a U-shaped lid-driven cavity with a heated circular obstacle under an inclined magnetic field',IC,''],
+[2026,'e','Noor Zeb Khan, Feroz Soomro*, Chenchao Fang, Jinsong Leng, Hassan Ali Abid','Thermal energy storage performance and entropy analysis in a hexagonal enclosure filled with hybrid nanofluid',ES,''],
+[2026,'me','Noor Zeb Khan, Feroz Soomro*, Hassan Ali Abid, Nekmat Ullah','Numerical and ANN-based analysis of double-diffusive mixed convection in staggered cavities with thermal engineering applications',IC,'112925','10.1016/j.icheatmasstransfer.2026.112925'],
+[2025,'ms','Ahmad, Feroz Soomro*, Husna Zafar','Machine learning study of magnetohydrodynamics slip-flow over permeable stretching surface using physics-informed neural network','Heat Transfer','55, 1674–1682'],
+[2024,'ms','Saleem, Rizwan Ul Haq*, M. Mustafa, F.A. Soomro','Application of artificial neural networking to scrutinize the three-dimensional stagnation-point flow with variable physical properties',PF,'36, 103631'],
+[2022,'ms','Feroz Ahmed Soomro*, M.A. Alamir, Shreen El-Sapa, Rizwan Ul Haq, Muhammad Afzal Soomro','Artificial neural network modeling of MHD slip-flow over a permeable stretching surface',AM,'92, 2179–2189'],
+[2022,'s','Feroz Ahmed Soomro*, Muhammad Usman, Shreen El-Sapa, Muhammad Hamid, Rizwan Ul Haq','Numerical study of heat transfer performance of MHD Al2O3-Cu/water hybrid nanofluid flow over inclined surface',AM,'92, 2757–2765'],
+[2022,'e','Feroz Ahmed Soomro, Muhammad Hamid*, Syed Tayyab Hussain, Rizwan Ul Haq','Constructional design and mixed convection heat transfer inside lid-driven semicircular cavity',EP,'137, 781'],
+[2021,'s','Feroz Ahmed Soomro*, Rizwan Ul Haq, Muhammad Hamid','Brownian motion and thermophoretic effects on non-Newtonian nanofluid flow via Crank–Nicolson scheme',AM,'91, 3303–3313'],
+[2021,'','Fanghua Li, Feroz Ahmed Soomro*, Junaid Imtiaz','Influence of imposed magnetic force on treatment of hybrid nanofluid involving non-Darcy porous model',IC,'125, 105318'],
+[2020,'e','Feroz Ahmed Soomro, Rizwan Ul Haq*, Ebrahem A. Algehyne, Iskander Tlili','Thermal performance due to magnetohydrodynamics mixed convection flow in a triangular cavity with circular obstacle',ES,'31, 101702'],
+[2020,'e','Rizwan Ul Haq, Feroz Ahmed Soomro, Xui Li, Iskander Tlili*','Partially heated lid-driven flow in a hexagonal cavity with inner circular obstacle via FEM',IC,'117, 104732'],
+[2020,'e','Truong Khang Nguyen, Feroz Ahmed Soomro*, Jagar A. Ali, Rizwan Ul Haq, M. Sheikholeslami, Ahmad Shafee','Heat transfer of ethylene glycol-Fe3O4 nanofluid enclosed by curved porous cavity including electric field','Physica A: Statistical Mechanics and its Applications','550, 123945'],
+[2019,'e','Rizwan Ul Haq*, Feroz Ahmed Soomro, Hakan Oztop, Toufik Mekkaoui','Thermal management of water-based carbon nanotubes enclosed in a partially heated triangular cavity with heated cylindrical obstacle',HM,'131, 724–736'],
+[2019,'s','Feroz Ahmed Soomro, Rizwan Ul Haq*, Aurang Zaib','Dual nature solution of water functionalized copper nanoparticles along a permeable shrinking cylinder: FDM approach',HM,'129, 1242–1249'],
+[2018,'e','Rizwan Ul Haq*, Feroz Ahmed Soomro, Zakia Hammouch, Sajjad Rehman','Heat exchange within the partially heated C-shape cavity filled with the water based SWCNTs',HM,'127(B), 506–514'],
+[2018,'s','Feroz Ahmed Soomro, Muhammad Usman, Rizwan Ul Haq*, W. Wang','Thermal and velocity slip effects on MHD mixed convection flow of Williamson nanofluid along a vertical surface: Modified Legendre wavelets approach','Physica E: Low-dimensional Systems and Nanostructures','104, 130–137'],
+[2018,'s','Feroz Ahmed Soomro, Zafar Hayat Khan, Rizwan Ul Haq*, Qiang Zhang','Heat transfer analysis of Prandtl liquid nanofluid in the presence of homogeneous-heterogeneous reactions',RP,'10, 379–384'],
+[2018,'s','Feroz Ahmed Soomro, Muhammad Usman, Rizwan Ul Haq*, Wei Wang','Melting heat transfer analysis of Sisko fluid over a moving surface with nonlinear thermal radiation via collocation method',HM,'126, 1034–1042'],
+[2018,'e','Rizwan Ul Haq, Feroz Ahmed Soomro, Toufik Mekkaoui, Qasem M. Al-Mdallal*','MHD natural convection flow enclosure in a corrugated cavity filled with porous medium',HM,'121, 1168–1178'],
+[2018,'s','M. Usman, Feroz Ahmed Soomro, Rizwan Ul Haq*, W. Wang, Ozlem Defterli','Thermal and velocity slip effects on Casson nanofluid flow over an inclined permeable stretching cylinder via collocation method',HM,'122, 1255–1263'],
+[2018,'s','Feroz Ahmed Soomro, Rizwan Ul Haq, Qasem M. Al-Mdallal*, Qiang Zhang','Heat generation absorption and nonlinear radiation effects on stagnation point flow of nanofluid along a moving surface',RP,'8, 404–414'],
+[2018,'e','Rizwan Ul Haq*, Feroz Ahmed Soomro, Zakia Hammouch','Heat transfer analysis of CuO-water enclosed in a partially heated rhombus with heated square obstacle',HM,'118, 773–784'],
+[2017,'s','Feroz Ahmed Soomro, Rizwan Ul Haq*, Zafar Hayat Khan, Qiang Zhang','Numerical study of entropy generation in MHD water-based carbon nanotubes along an inclined permeable surface',EP,'132, 412'],
+[2017,'s','Feroz Ahmed Soomro, Rizwan Ul Haq*, Zafar Hayat Khan, Qiang Zhang','Passive control of nanoparticles due to convective heat transfer of Prandtl fluid model at the stretching surface','Chinese Journal of Physics','55(4), 1561–1568'],
+[2017,'s','Rizwan Ul Haq*, Feroz Ahmed Soomro, Zafar Hayat Khan, Qasem M. Al-Mdallal','Numerical study of stream wise and cross flow in the presence of heat and mass transfer',EP,'132(5), 214'],
+['Conference','e','Feroz Ahmed Soomro*, Rizwan Ul Haq','Mathematical study of convection heat transfer utilizing SWCNT-water nanofluid inside partially heated hexagon cavity','Proceedings of the 4th Thermal and Fluids Engineering Conference','Las Vegas, 2019, 1043–1050','10.1615/TFEC2019.fnd.027590']];
+function list(){
+ const q=$('q').value.trim().toLowerCase(),t=$('topic').value;
+ const r=P.filter(p=>(!t||p[1].includes(t))&&p.join(' ').toLowerCase().includes(q));
+ const g=new Map;r.forEach(p=>g.set(p[0],[...(g.get(p[0])||[]),p]));
+ $('list').innerHTML=[...g].map(([y,a])=>`<div class="yr"><h3>${y}</h3><ol>${a.map(p=>`<li><b>${p[3]}</b><span>${p[2].replace(/(Feroz Ahmed Soomro|Feroz Soomro|F\.A\. Soomro)\*?/,'<strong>$&</strong>')}</span><span><i>${p[4]}</i>${p[5]?', '+p[5]:''}${p[6]?` · <a href="https://doi.org/${p[6]}">DOI</a>`:''}</span></li>`).join('')}</ol></div>`).join('');
+ const j=r.filter(p=>typeof p[0]=='number').length;
+ $('count').textContent=r.length?`Showing ${j} journal article${j==1?'':'s'}${r.length-j?`, plus ${r.length-j} under review or in proceedings`:''}`:'No publications match. Try a different word or topic.';
+}
+$('q').addEventListener('input',list);$('topic').addEventListener('change',list);list();
+
+// Steady heat conduction (Laplace equation) by finite differences with over-relaxation
+const W=181,H=157,cv=$('heat'),c=cv.getContext('2d'),T=new Float32Array(W*H),K=new Uint8Array(W*H);
+const inside=(u,v)=>Math.abs(u)<=1-Math.abs(v)*.5; // u,v in [-1,1]; flat top and bottom
+const hex=['#17406d','#1f6f93','#4fa7a6','#f3e6bd','#f6a43a','#e4561f','#b81d18'].map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+const col=t=>{t=Math.min(1,Math.max(0,t))*6;const i=Math.min(5,t|0),f=t-i;return hex[i].map((a,k)=>a+(hex[i+1][k]-a)*f)};
+const N=16,bands=Array.from({length:N},(_,i)=>col(i/(N-1)));
+function solve(){
+ const R=$('size').value/100,kind=$('kind').value;
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+  const k=j*W+i,u=i/(W-1)*2-1,v=j/(H-1)*2-1,d=Math.hypot(u,v*.866);
+  if(!inside(u,v)||i==0||i==W-1){K[k]=2;T[k]=0}
+  else if(d<R){K[k]=kind=='ins'?0:2;T[k]=kind=='hot'?1:kind=='cold'?0:T[k]}
+  else if(j==H-1&&Math.abs(u)<.3){K[k]=2;T[k]=1}
+  else K[k]=1}
+ for(let n=0;n<450;n++)for(let j=0;j<H;j++)for(let i=1;i<W-1;i++){
+  const k=j*W+i;if(K[k]!=1)continue;let s=0,m=0;
+  if(K[k-1]){s+=T[k-1];m++}if(K[k+1]){s+=T[k+1];m++}
+  if(j>0&&K[k-W]){s+=T[k-W];m++}if(j<H-1&&K[k+W]){s+=T[k+W];m++}
+  if(m)T[k]+=1.9*(s/m-T[k])}
+ const im=c.createImageData(720,624),D=im.data;
+ for(let y=0;y<624;y++)for(let x=0;x<720;x++){
+  const u=x/719*2-1,v=y/623*2-1;if(!inside(u,v))continue;
+  const o=(y*720+x)*4;let q;
+  if(Math.hypot(u,v*.866)<R)q=kind=='hot'?hex[6]:kind=='cold'?hex[0]:[27,26,34];
+  else{const a=x/719*(W-1),b=y/623*(H-1),i=Math.min(W-2,a|0),j=Math.min(H-2,b|0),f=a-i,g=b-j,k=j*W+i;let s=0,w=0;
+   for(const [e,z] of [[k,(1-f)*(1-g)],[k+1,f*(1-g)],[k+W,(1-f)*g],[k+W+1,f*g]])if(K[e]){s+=T[e]*z;w+=z}
+   q=bands[Math.min(N-1,Math.max(0,(w?s/w:0)*N|0))]}
+  D[o]=q[0];D[o+1]=q[1];D[o+2]=q[2];D[o+3]=255}
+ c.putImageData(im,0,0)}
+let wait=0;const go=()=>{if(!wait)wait=requestAnimationFrame(()=>{wait=0;solve()})};
+$('size').addEventListener('input',go);$('kind').addEventListener('change',go);solve();
+}
+</script>
+</body>
+</html>
